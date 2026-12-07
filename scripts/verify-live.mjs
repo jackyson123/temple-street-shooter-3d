@@ -22,8 +22,9 @@ const title = await page.evaluate(() => window.__templeStreet.state());
 await page.getByTestId("start-button").click();
 await page.waitForFunction(() => window.__templeStreet.state().status === "playing");
 const targets = await page.evaluate(() => window.__templeStreet.targets().filter((t) => !t.covered));
-await page.evaluate((id) => window.__templeStreet.shootTarget(id), targets[0].id);
-await page.evaluate(() => window.__templeStreet.step(0.5));
+await page.mouse.move(targets[0].sx, targets[0].sy);
+await page.mouse.click(targets[0].sx, targets[0].sy);
+await page.evaluate(() => window.__templeStreet.step(0.6));
 const after = await page.evaluate(() => window.__templeStreet.state());
 
 console.log(JSON.stringify({
